@@ -1,4 +1,4 @@
-
+alert("RIMBU AI JavaScript Loaded!");
 const statusEl = document.getElementById("status");
 const transcript = document.getElementById("transcript");
 const reply = document.getElementById("reply");
