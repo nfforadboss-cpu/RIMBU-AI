@@ -1,5 +1,5 @@
 const statusEl=document.getElementById('status'), transcript=document.getElementById('transcript'), reply=document.getElementById('reply');
-let lastReply='হ্যালো! আমি RIMBU AI। কীভাবে সাহায্য করতে পারি?';
+let lastReply='হ্যালো! আমি রিম্বু AI। কীভাবে সাহায্য করতে পারি?';
 function say(text){lastReply=text;if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';speechSynthesis.speak(u)}
 function answer(text){const q=text.toLowerCase();let a;
  if(q.includes('তোমার নাম')) a='আমার নাম RIMBU AI। আমি তোমার ব্যক্তিগত ভয়েস সহকারী।';
