@@ -208,5 +208,9 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
       .catch(error => console.log(error));
-  });
+  }
 }
+
+document.getElementById('listen').addEventListener('click',()=>{
+  alert('RIMBU MIC BUTTON WORKING!');
+});
