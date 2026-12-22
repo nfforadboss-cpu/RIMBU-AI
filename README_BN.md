@@ -1,8 +1,13 @@
-# RIMBU AI PWA
-ফোনে installable voice-first PWA starter.
+# RIMBU AI Android project
 
-## GitHub Pages
-Repository Settings → Pages → Build and deployment → Source: GitHub Actions. তারপর Actions tab-এ Deploy RIMBU AI PWA workflow run করো (push করলেও চলবে)।
+এটি GitHub Actions দিয়ে Android debug APK build করার starter project।
 
-## সীমাবদ্ধতা
-এই সংস্করণে ব্রাউজারের speech recognition ও speech synthesis এবং কয়েকটি স্থানীয় কমান্ড আছে। পূর্ণ অনলাইন AI কথোপকথন এখনো সংযুক্ত নয়। Gemini/OpenAI API key সরাসরি browser code বা public repository-তে রাখা যাবে না; নিরাপদ server-side backend লাগবে। SpeechRecognition browser support ভিন্ন হতে পারে; Chrome-এ microphone permission দাও।
+## Build
+সব ফাইল repository root-এ রাখুন। `.github/workflows/build-apk.yml`-সহ commit/push করুন। GitHub → Actions → Build RIMBU AI APK সফল হলে run-এর Artifacts থেকে `RIMBU-AI-debug-APK` ডাউনলোড করুন; ZIP extract করে APK install করুন।
+
+## গুরুত্বপূর্ণ সীমাবদ্ধতা
+- এই APK আপনার প্রকাশিত RIMBU AI PWA-কে WebView-তে খোলে।
+- Native Android speech recognition এবং text-to-speech bridge যুক্ত আছে।
+- YouTube/Chrome খোলার native bridge আছে; ওয়েব UI থেকে তা কল করার জন্য app.js-এ integration দরকার।
+- পূর্ণ online conversational AI এখনো সংযুক্ত নয়। নিরাপদ server-side AI backend/API endpoint লাগবে; secret API key কখনো public GitHub repository বা APK-তে রাখবেন না।
+- Debug APK Play Store release-এর জন্য signed release build নয়।
